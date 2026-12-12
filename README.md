@@ -1,52 +1,43 @@
-# Tableau Sales and Profitability Dashboard Review
+# North American Sales and Customer Analytics Dashboard
 
-**Author:** Cameron Batts
+Two Tableau dashboards that give sales leaders one view of regional performance, category trends, customer profitability and late shipments across four North American regions.
 
-## Problem
-Present regional sales, category trends and customer profitability with a clear distinction between source-data calculations and dashboard previews.
+![Sales dashboard](Dashboards/Dashboard.png)
 
-## Dashboard design and review
-Review the static dashboard exports and independently aggregate the included Orders worksheet by region and calendar year. Check row IDs, date coverage, distinct orders and customers before comparing headline figures.
+**Tools:** Tableau, Excel, Python (for checking totals)
+
+[View the report](https://cameron-batts.github.io/tableau_sales_dashboard.html) · [PDF export](Reports/Tableau_Sales_Dashboard.pdf) · [Workbooks](Workbooks)
+
+## Questions it answers
+
+- Which regions and categories drive sales and profit?
+- How have category sales moved from 2022 to 2025?
+- Which customers are the most and least profitable?
+- Which products ship later than the delivery target?
 
 ## Findings
-The included Orders sheet contains 10,194 line items dated January 3, 2022–December 30, 2025, with 804 distinct customers and 5,111 distinct orders. Unfiltered totals are $2,326,534.35 in sales and $292,296.81 in profit (12.56% profit/sales). West leads regional sales at $739,813.61, followed by East at $691,828.17. Technology totals $272,419.17 for calendar year 2025; that figure is annual, not quarterly.
 
-## Limitations
-The executive preview and the included Orders spreadsheet use separate sources: the executive package embeds Sample - Superstore, while the sales package embeds Orders + Manager. The executive preview displays 2,703 customers, 6,455 orders, $8.952M sales and a 15% profit ratio; those exact KPI values and filter scope have not been independently recomputed from its extract. The map value near $457,688 is a state-level figure, not the West regional total. Packaged workbook definitions were inspected, and both workbooks' basic rendering and interactions were subsequently checked manually by their owner. Data refresh and embedded Hyper queries remain untested. Dataset provenance is not fully documented; filenames containing 2026 do not imply 2026 sales.
+- **$2.33M in sales and $292K in profit** across 10,194 line items, 5,111 orders and 804 customers (12.6% profit margin).
+- **West leads** with $740K in sales, followed by East at $692K.
+- **Technology** brought in $272K in 2025.
 
-## Data and provenance
-The Excel file contains Orders, Managers and Inventory worksheets. A separate traffic-accident CSV is bundled but is not used for the sales summaries. Source files remain unchanged.
+## What's in the dashboards
 
-## Verification
-Analysis/verify_sales.py recomputed the included spreadsheet totals. Analysis/inspect_workbooks.py checked the two supplied Public packages, their XML definitions, formulas and declared actions. ZIP integrity checks passed for all four uploaded variants. Tableau was not opened during the automated review. The owner subsequently reported successful manual loading and interaction checks for both workbooks. The Hyper query attempt was blocked by the local environment before any extract data was read.
+- **Sales and customer analytics:** a geographic sales map, category trend lines for 2022 to 2025, customer-level sales and profit, regional drill-downs for West, Central, South and East, and a product shipping tracker that flags items past their delivery target.
+- **Executive sales metrics:** a one-page KPI view of customers, orders, sales and profit ratio.
 
-## Owner-reported Tableau checks
-On October 22, 2026, Cameron reported that both Sales-Customer-Analytics.twbx and Executive-Sales-Metrics.twbx opened normally in Tableau and passed manual checks of filters, restoring the original view, tooltips and chart selections. These are owner-reported manual checks, not independently observed runtime tests. Data refresh, embedded-extract queries and independent reconciliation of displayed KPI totals remain unverified.
+![Executive dashboard](Dashboards/SS%20Dashboard.png)
 
-## Reading the dashboard
-The dashboard exports combine maps, annual category trends, customer tables and an executive KPI example. Read each export in its own filter and data context; use the source summaries for independently reproduced totals.
+## Notes
 
-## View the project
-- [Analysis report](Reports/tableau_sales_dashboard.html)
-- [Portfolio analysis](https://cameron-batts.github.io/tableau_sales_dashboard.html)
-- [Original export: Tableau_Sales_Dashboard.pdf](Reports/Tableau_Sales_Dashboard.pdf)
-- [Original export: SS Dashboard.pdf](Reports/SS%20Dashboard.pdf)
+- The data is a practice sales dataset (`Data/2026-Tableau-Hands-On.xlsx`). The executive dashboard is built on Tableau's Sample Superstore data, so its totals differ from the sales dashboard.
+- `Analysis/verify_sales.py` recomputes the regional and yearly totals from the spreadsheet (`pip install -r requirements.txt`).
 
-## Dashboard previews
-![SS Dashboard](Dashboards/SS%20Dashboard.png)
-![Dashboard](Dashboards/Dashboard.png)
+## Files
 
-## Recompute source summaries
-```bash
-python -m pip install -r requirements.txt
-python Analysis/verify_sales.py
-```
-Dependencies are unpinned. This recomputes source summaries; it does not recreate Tableau workbooks.
+- [Sales and customer analytics workbook](Workbooks/Sales-Customer-Analytics.twbx)
+- [Executive sales metrics workbook](Workbooks/Executive-Sales-Metrics.twbx)
+- [Executive dashboard PDF](Reports/SS%20Dashboard.pdf)
+- [Workbook notes](Reports/workbook_review.md)
 
-## Packaged workbooks
-- [Sales and customer analytics](Workbooks/Sales-Customer-Analytics.twbx)
-- [Executive sales metrics](Workbooks/Executive-Sales-Metrics.twbx)
-- [Detailed workbook review](Reports/workbook_review.md)
-- [Machine-readable definition review](Reports/workbook_definition_review.json)
-
-The packages preserve the supplied workbook definitions and embedded sources. Portfolio review and documentation are by Cameron Batts; original source lineage remains intact.
+**Author:** Cameron Batts · [Portfolio](https://cameron-batts.github.io)
